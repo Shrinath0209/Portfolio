@@ -1,0 +1,111 @@
+.cert-slider {
+  width: 100%;
+  overflow: hidden;
+  padding: 3rem 0;
+  position: relative;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.cert-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.cert-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+.cert-card-img {
+  width: 450px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.cert-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.cert-card-img:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--primary-light);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.cert-card-img:hover img {
+  opacity: 0.8;
+}
+
+.cert-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 1.5rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.cert-card-img:hover .cert-overlay {
+  opacity: 1;
+}
+
+.cert-overlay span {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cert-card-img {
+    width: 320px;
+  }
+  
+  .cert-track {
+    animation-duration: 50s;
+  }
+}
+
+@media (max-width: 480px) {
+  .cert-card-img {
+    width: 280px;
+  }
+}
