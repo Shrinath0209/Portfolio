@@ -33,9 +33,13 @@ const Home = () => {
             <button className="btn btn-primary" onClick={scrollToProjects}>
               View Projects <FaArrowRight className="btn-icon" />
             </button>
-            <a className="btn btn-outline" href="#" download>
-              <FaDownload className="btn-icon-left" /> Download Resume
-            </a>
+            <a 
+  className="btn btn-outline" 
+  href="/resume.pdf" 
+  download="Shrinath_Resume.pdf"
+>
+  <FaDownload className="btn-icon-left" /> Download Resume
+</a>
           </div>
         </div>
       </div>
